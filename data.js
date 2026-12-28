@@ -2,7 +2,7 @@
 const DATA = {
   "name": "Koushik Kumar",
   "role": "Senior ServiceNow Functional Consultant",
-  "photo": "character.jpg",
+  "photo": "profile.webp",
   "linkedin": "https://www.linkedin.com/in/koushik-kumar/",
   "stats": [
     [
@@ -12,19 +12,21 @@ const DATA = {
     [
       "IT overall",
       "10+ years"
+    ],
+    [
+      "Direct reports",
+      "16"
     ]
   ],
   "about": [
-    "Senior ServiceNow Functional Consultant with 9+ years of ServiceNow consulting experience and 10+ years of overall IT experience delivering enterprise-scale digital transformation initiatives. Managing 15 developers, testers and BA's across multiple clients in various ServiceNow projects and Implementations",
-    "Extensive experience partnering with business stakeholders, process owners, product managers, architects, and development teams to design and implement ServiceNow solutions across ITSM, ITOM, ITAM, CMDB, CSM, SPM, HRSD, GRC, Employee Center, Service Catalog and Knowledge Management.",
-    "Proven expertise in requirement elicitation, process design, workshop facilitation, solution consulting, Agile delivery, stakeholder management, UAT leadership, release management, and ITIL-based service management transformation. Experienced in global delivery environments supporting multi-region organizations and driving process standardization, automation, governance, and platform adoption"
+    "ServiceNow consultant and project manager with 9+ years on the platform and 10+ in IT. I work in a ServiceNow team of about 30, with 16 people reporting to me, delivering ITSM, ITAM, ITOM, CSM, HRSD, GRC and SPM solutions."
   ],
   "jobs": [
     {
       "title": "Project Manager – Wissen Digital",
       "dates": "July 2026 – Present",
       "points": [
-        "Lead ServiceNow consulting engagements and manage a team of 10 consultants and developers.",
+        "Lead ServiceNow consulting engagements, with 16 direct reports in a team of about 30.",
         "Collaborate with customers, architects and leadership teams to define roadmap, requirements and delivery plans.",
         "Drive governance, capacity planning, delivery management and executive stakeholder communication.",
         "Support solutioning workshops, RFP responses, effort estimation and ServiceNow advisory engagements."
@@ -132,9 +134,56 @@ const DATA = {
     "ServiceNow Partner Compliance Management Experience",
     "ITIL Process Knowledge",
     "Bachelor Degree and Extensive ServiceNow Consulting Experience"
-  ]
+  ],
+  "images": {
+    "missions": "missions.webp",
+    "inventory": "inventory.webp",
+    "badges": "badges.webp",
+    "contact": "contact.webp",
+    "projects": "profile.webp"
+  },
+  "projects": [
+    {
+      "title": "Service takeover and automation",
+      "industry": "Oil and gas engineering",
+      "challenge": "Poor vendor service, with most service requests breaching SLA.",
+      "work": "Three-phase transition of ITSM, SPM and automations, with onboarding, offboarding and software provisioning automated using Ansible.",
+      "results": [
+        "35,000 users supported",
+        "20% of tickets automated",
+        "10% improvement in resolution time"
+      ]
+    },
+    {
+      "title": "Asset, customer service and security operations",
+      "industry": "Engineering services",
+      "challenge": "Hard-to-track licenses, duplicate CMDB records and manual contract renewals.",
+      "work": "ITAM, CSM and SecOps delivery, including instance migration, upgrades and Rapid7 integration.",
+      "results": [
+        "65,000 users supported",
+        "1,000+ enhancements delivered"
+      ]
+    },
+    {
+      "title": "Asset lifecycle for a distributed workforce",
+      "industry": "Engineering",
+      "challenge": "Moving a global organisation from another service desk tool to ServiceNow.",
+      "work": "ITSM, HAM, SAM, ITOM and IRM with out-of-the-box configuration and location-based asset tracking.",
+      "results": [
+        "32,000 users supported",
+        "Asset workflows from procurement to disposal"
+      ]
+    },
+    {
+      "title": "Real-time translation",
+      "industry": "Retail",
+      "challenge": "Many users in France needed ServiceNow in their own language.",
+      "work": "ITSM, ITAM and APM implementation with location-based translation of pages, forms and articles.",
+      "results": [
+        "5,000 users supported",
+        "No external translation tool"
+      ]
+    }
+  ],
+  "resume": "Koushik_Kumar_Resume.pdf"
 };
-
-// One picture per section. To change one, upload a new image and put its file name here.
-DATA.photo = "profile.webp";
-DATA.images = {"missions": "missions.webp", "inventory": "inventory.webp", "badges": "badges.webp", "contact": "contact.webp"};

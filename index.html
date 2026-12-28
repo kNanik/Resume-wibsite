@@ -2,6 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Koushik Kumar, ServiceNow consultant</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Koushik Kumar, ServiceNow consultant">
+<meta property="og:description" content="Experience, projects and certifications on an interactive game-style resume.">
+<meta property="og:url" content="https://knanik.github.io/Resume-wibsite/">
+<meta property="og:image" content="https://knanik.github.io/Resume-wibsite/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--night:#1c0f3b;--panel:#2b1857;--pink:#ff4f9a;--sun:#ffb25b;--aqua:#4fe3d6;--text:#fff4ec}
 *{box-sizing:border-box;margin:0}
@@ -45,6 +51,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @keyframes ping{0%{box-shadow:0 0 0 0 var(--sun)}100%{box-shadow:0 0 0 18px transparent}}
 @media(max-width:800px){.blip{width:32px;height:32px;padding:4px}.blip span{display:none}}
 @media(prefers-reduced-motion:reduce){.blip[aria-pressed=true]{animation:none;outline:4px solid var(--pink)}}
+.dl{display:inline-block;margin-top:18px;background:var(--aqua);color:var(--night);padding:8px 20px;font:20px Anton,Impact,sans-serif;text-decoration:none}
+#contact .body a.dl{font-size:20px}
 </style></head><body>
 <nav class="tabs"></nav>
 <main id="view"></main>
@@ -69,12 +77,14 @@ return '<svg viewBox="0 0 1000 600" aria-hidden="true"><defs><pattern id="blk" w
 function pick(i){const j=D.jobs[i];
 document.querySelectorAll('.blip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
 $('mission').innerHTML='<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points.slice(0,3))+(j.points.length>3?'<details><summary>More about this role</summary>'+list(j.points.slice(3))+'</details>':'')+'</div>'}
+const dl=()=>'<a class="dl" href="'+esc(D.resume)+'" download>Download resume</a>';
 const tabs={
-Profile:()=>'<h1>'+esc(D.name)+'</h1><p class="role">'+esc(D.role)+'</p><div class="stats">'+D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('')+'</div>'+D.about.map(p=>'<p>'+esc(p)+'</p>').join(''),
+Profile:()=>'<h1>'+esc(D.name)+'</h1><p class="role">'+esc(D.role)+'</p><div class="stats">'+D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('')+'</div>'+D.about.map(p=>'<p>'+esc(p)+'</p>').join('')+dl(),
 Missions:()=>'<div class="map">'+city()+D.jobs.map(blip).join('')+'</div><div id="mission" aria-live="polite"></div>',
+Projects:()=>'<p>Client work I contributed to with my team.</p>'+D.projects.map(p=>'<div class="job" style="margin-top:12px"><h3>'+esc(p.title)+'</h3><small>'+esc(p.industry)+'</small><p>'+esc(p.challenge)+' '+esc(p.work)+'</p>'+list(p.results)+'</div>').join(''),
 Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',
 Badges:()=>list(D.certs),
-Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'};
+Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'+dl()};
 const nav=document.querySelector('.tabs');
 Object.keys(tabs).forEach(n=>{const id=n.toLowerCase();
 const src=id==='profile'?D.photo:D.images[id];
