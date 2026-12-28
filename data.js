@@ -134,3 +134,7 @@ const DATA = {
     "Bachelor Degree and Extensive ServiceNow Consulting Experience"
   ]
 };
+
+// One picture per section. To change one, upload a new image and put its file name here.
+DATA.photo = "profile.jpg";
+DATA.images = {"missions": "missions.jpg", "inventory": "inventory.jpg", "badges": "badges.jpg", "contact": "contact.jpg"};

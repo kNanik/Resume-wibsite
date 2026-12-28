@@ -38,6 +38,8 @@ section{scroll-margin-top:80px;padding:48px 0}
 .job{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
 .job h3{font-size:18px}.job small{color:var(--aqua);font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js section{opacity:1;transform:none;transition:none}}
+.art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:4px solid var(--night);box-shadow:10px 10px 0 var(--pink);margin-bottom:28px}
+#photo{width:min(640px,100%);height:auto;aspect-ratio:4/3;filter:none;margin-top:0}
 </style></head><body>
 <header><div class="who"><h1 id="name"></h1><p id="role"></p><div class="stats" id="stats"></div></div><img id="photo" alt=""></header>
 <nav class="tabs"></nav>
@@ -58,7 +60,7 @@ Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Mes
 const nav=document.querySelector('.tabs');
 Object.keys(tabs).forEach(n=>{const id=n.toLowerCase();
 nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+n+'</a>');
-$('view').insertAdjacentHTML('beforeend','<section id="'+id+'"><h2>'+n+'</h2>'+tabs[n]()+'</section>')});
+$('view').insertAdjacentHTML('beforeend','<section id="'+id+'"><h2>'+n+'</h2>'+(id!=='profile'&&D.images[id]?'<img class="art" src="'+esc(D.images[id])+'" alt="Illustration of '+esc(D.name)+'">':'')+tabs[n]()+'</section>')});
 const secs=[...$('view').children],links=[...nav.children];
 function mark(){let c=0;secs.forEach((x,i)=>{const t=x.getBoundingClientRect().top;
 if(t<innerHeight*.85)x.classList.add('in');if(t<innerHeight*.4)c=i});
