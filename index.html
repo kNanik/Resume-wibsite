@@ -79,7 +79,7 @@ document.querySelectorAll('.blip').forEach(b=>b.setAttribute('aria-pressed',+b.d
 $('mission').innerHTML='<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points.slice(0,3))+(j.points.length>3?'<details><summary>More about this role</summary>'+list(j.points.slice(3))+'</details>':'')+'</div>'}
 const dl=()=>'<a class="dl" href="'+esc(D.resume)+'" download>Download resume</a>';
 const tabs={
-Profile:()=>'<h1>'+esc(D.name)+'</h1><p class="role">'+esc(D.role)+'</p><div class="stats">'+D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('')+'</div>'+D.about.map(p=>'<p>'+esc(p)+'</p>').join('')+dl(),
+Profile:()=>'<h1>'+esc(D.name)+'</h1><p class="role">'+esc(D.role)+'</p><p style="margin:-6px 0 14px;font-weight:600">'+esc(D.certified||'')+'</p><div class="stats">'+D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('')+'</div>'+D.about.map(p=>'<p>'+esc(p)+'</p>').join('')+dl(),
 Missions:()=>'<div class="map">'+city()+D.jobs.map(blip).join('')+'</div><div id="mission" aria-live="polite"></div>',
 Projects:()=>'<p>Client work I contributed to with my team.</p>'+D.projects.map(p=>'<div class="job" style="margin-top:12px"><h3>'+esc(p.title)+'</h3><small>'+esc(p.industry)+'</small><p>'+esc(p.challenge)+' '+esc(p.work)+'</p>'+list(p.results)+'</div>').join(''),
 Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',

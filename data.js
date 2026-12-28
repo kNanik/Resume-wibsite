@@ -2,6 +2,7 @@
 const DATA = {
   "name": "Koushik Kumar",
   "role": "Senior ServiceNow Functional Consultant",
+  "certified": "Certified System Administrator (CSA) and CIS-SAM",
   "photo": "profile.webp",
   "linkedin": "https://www.linkedin.com/in/koushik-kumar/",
   "stats": [
