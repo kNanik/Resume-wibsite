@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koushik Kumar, ServiceNow consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1c0f3b;--panel:#2b1857;--pink:#ff4f9a;--sun:#ffb25b;--aqua:#4fe3d6;--text:#fff4ec}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--text);font:17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,.tabs button{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+header{background:linear-gradient(#3a1c71,var(--pink) 65%,var(--sun));padding:40px 6vw 0;display:flex;flex-wrap:wrap-reverse;align-items:flex-end;justify-content:space-between;gap:24px}
+.who{padding-bottom:40px;flex:1 1 300px}
+h1{font-size:clamp(56px,11vw,136px);line-height:.95;text-shadow:5px 5px 0 var(--night)}
+.who p{font-size:21px;font-weight:600;margin:16px 0;color:var(--night);background:var(--text);display:inline-block;padding:4px 12px}
+.stats{display:flex;gap:28px}.stats b{display:block;font:32px Anton,Impact,sans-serif}.stats div{color:var(--night);font-weight:600}
+#photo{width:min(420px,100%);border:6px solid var(--night);border-bottom:0;box-shadow:14px -10px 0 var(--aqua);filter:saturate(1.35) contrast(1.12);display:block;margin:0 auto}
+.tabs{position:sticky;top:0;background:var(--night);display:flex;overflow-x:auto;gap:8px;padding:14px 6vw;border-bottom:3px solid var(--pink)}
+.tabs button{font-size:20px;background:none;color:var(--text);border:2px solid var(--panel);padding:6px 18px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--aqua);border-color:var(--aqua);color:var(--night)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sun)}
+main{max-width:860px;margin:0 auto;padding:36px 20px 80px;min-height:60vh}
+h2{font-size:40px;margin-bottom:18px;color:var(--sun)}
+p+p{margin-top:14px}
+details{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}summary small{display:block;color:var(--aqua);font-size:15px}
+ul{padding-left:20px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.chips button{font:600 16px Barlow,sans-serif;background:var(--panel);color:var(--text);border:2px solid var(--aqua);padding:10px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--aqua);color:var(--night)}
+#found{margin-top:20px}
+a{color:var(--aqua)}
+</style></head><body>
+<header><div class="who"><h1 id="name"></h1><p id="role"></p><div class="stats" id="stats"></div></div><img id="photo" alt=""></header>
+<nav class="tabs" role="tablist"></nav>
+<main id="view" role="tabpanel"></main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),D=DATA;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const list=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+$('name').textContent=D.name;$('role').textContent=D.role;$('photo').src=D.photo;$('photo').alt='Portrait of '+D.name;
+$('stats').innerHTML=D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('');
+const tabs={
+Profile:()=>D.about.map(p=>'<p>'+esc(p)+'</p>').join(''),
+Missions:()=>D.jobs.map((j,i)=>'<details'+(i?'':' open')+'><summary>'+esc(j.title)+'<small>'+esc(j.dates)+'</small></summary>'+list(j.points)+'</details>').join(''),
+Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',
+Badges:()=>list(D.certs),
+Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'};
+const nav=document.querySelector('.tabs');
+function show(n){[...nav.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===n));$('view').innerHTML='<h2>'+n+'</h2>'+tabs[n]();}
+Object.keys(tabs).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.role='tab';b.onclick=()=>show(n);nav.append(b)});
+$('view').onclick=e=>{const b=e.target.closest('.chips button');if(!b)return;
+document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const key=b.textContent.replace(/\s*\(.*\)/,''),abbr=(b.textContent.match(/\((\w+)\)/)||[])[1];
+const re=new RegExp('\\b('+[key,abbr].filter(Boolean).join('|')+')\\b','i');
+const hits=D.jobs.flatMap(j=>j.points.filter(p=>re.test(p)).map(p=>j.title+': '+p));
+$('found').innerHTML=hits.length?list(hits):'<p>Listed in my platform expertise.</p>';};
+show('Profile');
+</script></body></html>
