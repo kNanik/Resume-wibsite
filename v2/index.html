@@ -157,4 +157,32 @@ go(0);
 .stage::before,.stage::after{z-index:-1;border-color:#62d84e}
 .stage::after{border-color:#bdeeb0;border-width:8px}
 </style>
+<style>
+@media(max-width:800px){
+.stage{position:fixed;left:0;right:0;top:58px;height:52vh;z-index:0;background:none;pointer-events:none}
+main{position:relative;z-index:1}
+#home{padding-top:54vh}
+#contact{min-height:100vh;justify-content:flex-end;padding-bottom:12vh}
+.card:not(:hover):not(.on),.panel,#projects .pro:not(:hover){background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#projects .pro:nth-child(n){margin-bottom:8vh}
+#projects .pro:nth-child(1){top:80px}#projects .pro:nth-child(2){top:96px}#projects .pro:nth-child(3){top:112px}#projects .pro:nth-child(4){top:128px;margin-bottom:0}
+#say{transition:opacity .3s;right:14px}
+}
+</style>
+<script>
+(()=>{
+const m=matchMedia('(max-width:800px)'),st=document.querySelector('.stage'),say=document.getElementById('say'),S=[...document.querySelectorAll('section')];
+function fade(){
+ if(!m.matches){st.style.opacity=st.style.transform=say.style.opacity='';return}
+ const H=innerHeight;let s=S[0];
+ S.forEach(x=>{if(x.getBoundingClientRect().top<H*.55)s=x});
+ const back=s===S[0]?Math.min(1,scrollY/(H*.4)):Math.min(1,Math.abs(s.getBoundingClientRect().top-58)/(H*.4));
+ st.style.opacity=1-.85*back;
+ st.style.transform=`translateY(${back*H*.2}px) scale(${1-.1*back})`;
+ say.style.opacity=back>.25?0:1;
+}
+addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);fade();
+})();
+</script>
+<style>@media(max-width:800px){section{scroll-margin-top:58px}section:not(#home){padding-top:54vh}#contact{justify-content:flex-start}}</style>
 </body></html>
