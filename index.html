@@ -40,8 +40,31 @@ section{scroll-margin-top:80px;padding:48px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js section{opacity:1;transform:none;transition:none}}
 .art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:4px solid var(--night);box-shadow:10px 10px 0 var(--pink);margin-bottom:28px}
 #photo{width:min(640px,100%);height:auto;aspect-ratio:4/3;filter:none;margin-top:0}
+main{max-width:none;padding:0}
+header{position:relative;min-height:92vh;padding:0 6vw;align-items:center;justify-content:flex-start;background:var(--night)}
+.who{position:relative;z-index:1;flex:0 1 46%;padding:40px 0}
+#photo,.bg{position:absolute;top:0;right:0;width:68%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;object-position:50% 20%;border:0;box-shadow:none;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.stats div{color:var(--text)}
+section{position:relative;min-height:100vh;padding:56px 4vw;display:flex;flex-direction:column;justify-content:center}
+.body{position:relative;width:52%}
+#profile{min-height:0}#profile .body{width:100%;columns:2 360px;column-gap:48px;font-size:19px}
+#inventory .body,#badges .body,#contact .body{background:#1c0f3bd9;padding:28px;border-left:6px solid var(--pink)}
+#contact a{font:32px Anton,Impact,sans-serif}
+#missions{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:start;justify-content:normal}
+#missions h2{grid-column:1/-1;margin:0}
+#missions .body{width:auto}
+#missions .art{position:sticky;top:90px;height:calc(100vh - 120px);aspect-ratio:auto;margin:0}
+.job ul{margin-top:6px}.job summary{color:var(--sun);font-size:15px;margin-top:6px}
+@media(max-width:800px){
+header{display:block;padding:0}.who{padding:24px 6vw}
+#photo,.bg{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#photo{position:static}
+section{min-height:0;padding:40px 5vw}.body{width:100%}
+.bg{width:calc(100% + 10vw);margin:-40px -5vw 16px}
+#missions{display:block}#missions .art{position:static;height:auto;aspect-ratio:4/3;margin:16px 0}}
+.job details{background:none;border:0;padding:0;margin:0}
 </style></head><body>
-<header><div class="who"><h1 id="name"></h1><p id="role"></p><div class="stats" id="stats"></div></div><img id="photo" alt=""></header>
+<header><img id="photo" alt=""><div class="who"><h1 id="name"></h1><p id="role"></p><div class="stats" id="stats"></div></div></header>
 <nav class="tabs"></nav>
 <main id="view"></main>
 <script src="data.js"></script>
@@ -53,14 +76,17 @@ $('name').textContent=D.name;$('role').textContent=D.role;$('photo').src=D.photo
 $('stats').innerHTML=D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('');
 const tabs={
 Profile:()=>D.about.map(p=>'<p>'+esc(p)+'</p>').join(''),
-Missions:()=>D.jobs.map((j,i)=>'<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points)+'</div>').join(''),
+Missions:()=>D.jobs.map((j,i)=>'<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points.slice(0,2))+(j.points.length>2?'<details><summary>More about this role</summary>'+list(j.points.slice(2))+'</details>':'')+'</div>').join(''),
 Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',
 Badges:()=>list(D.certs),
 Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'};
 const nav=document.querySelector('.tabs');
 Object.keys(tabs).forEach(n=>{const id=n.toLowerCase();
 nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+n+'</a>');
-$('view').insertAdjacentHTML('beforeend','<section id="'+id+'"><h2>'+n+'</h2>'+(id!=='profile'&&D.images[id]?'<img class="art" src="'+esc(D.images[id])+'" alt="Illustration of '+esc(D.name)+'">':'')+tabs[n]()+'</section>')});
+const src=id!=='profile'&&D.images[id];
+const pic=src?'<img class="'+(id==='missions'?'art':'bg')+'" src="'+esc(src)+'" alt="Illustration of '+esc(D.name)+'">':'';
+const body='<div class="body">'+tabs[n]()+'</div>',h='<h2>'+n+'</h2>';
+$('view').insertAdjacentHTML('beforeend','<section id="'+id+'">'+(id==='missions'?h+body+pic:id==='profile'?h+body:pic+'<div class="body">'+h+tabs[n]()+'</div>')+'</section>')});
 const secs=[...$('view').children],links=[...nav.children];
 function mark(){let c=0;secs.forEach((x,i)=>{const t=x.getBoundingClientRect().top;
 if(t<innerHeight*.85)x.classList.add('in');if(t<innerHeight*.4)c=i});

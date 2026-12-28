@@ -21,8 +21,8 @@ const DATA = {
   ],
   "jobs": [
     {
-      "title": "Project Manager -- Wissen Digital",
-      "dates": "July 2026 -- Present",
+      "title": "Project Manager – Wissen Digital",
+      "dates": "July 2026 – Present",
       "points": [
         "Lead ServiceNow consulting engagements and manage a team of 10 consultants and developers.",
         "Collaborate with customers, architects and leadership teams to define roadmap, requirements and delivery plans.",
@@ -31,8 +31,8 @@ const DATA = {
       ]
     },
     {
-      "title": "Project Manager -- Wissen Infotech",
-      "dates": "Apr 2025 -- June 2026",
+      "title": "Project Manager – Wissen Infotech",
+      "dates": "Apr 2025 – June 2026",
       "points": [
         "Lead ServiceNow consulting engagements and manage a team of 10 consultants and developers.",
         "Collaborate with customers, architects and leadership teams to define roadmap, requirements and delivery plans.",
@@ -41,8 +41,8 @@ const DATA = {
       ]
     },
     {
-      "title": "Senior ServiceNow Business Analyst/Functional Consultant -- Wissen Infotech",
-      "dates": "Apr 2024 -- Apr 2025",
+      "title": "Senior ServiceNow Business Analyst/Functional Consultant – Wissen Infotech",
+      "dates": "Apr 2024 – Apr 2025",
       "points": [
         "Lead requirement workshops and stakeholder discussions with process owners, business leaders, and technical teams.",
         "Gather, analyze, prioritize, and document enhancement requests, defects, and strategic initiatives.",
@@ -57,8 +57,8 @@ const DATA = {
       ]
     },
     {
-      "title": "ServiceNow Product Owner -- Advisor360",
-      "dates": "Nov 2022 -- Nov 2023",
+      "title": "ServiceNow Product Owner – Advisor360",
+      "dates": "Nov 2022 – Nov 2023",
       "points": [
         "Owned ServiceNow CSM product roadmap and platform enhancement initiatives.",
         "Collaborated with business stakeholders, customers, and leadership teams to prioritize strategic initiatives.",
@@ -71,8 +71,8 @@ const DATA = {
       ]
     },
     {
-      "title": "ServiceNow Business Analyst / Scrum Master -- Biogen",
-      "dates": "Feb 2019 -- Nov 2022",
+      "title": "ServiceNow Business Analyst / Scrum Master – Biogen",
+      "dates": "Feb 2019 – Nov 2022",
       "points": [
         "Led global ServiceNow initiatives across ITSM, ITOM, ITAM, CMDB, HRSD, GRC, Legal, Finance, and CSM modules.",
         "Conducted workshops and solution discussions with business, infrastructure, compliance, and operations teams.",
@@ -88,7 +88,7 @@ const DATA = {
     },
     {
       "title": "Kinectra LLC, TX - Project coordinator/Scrum Master on Service Now",
-      "dates": "Jan 2017 -- Feb 2019",
+      "dates": "Jan 2017 – Feb 2019",
       "points": [
         "Coordinating project schedules, resources, equipment, and information",
         "Liaising with clients to identify and define project requirements, scope, and objectives",
@@ -127,8 +127,8 @@ const DATA = {
   ],
   "certs": [
     "ServiceNow Certified System Administrator (CSA)",
-    "Certified Implementation Specialist -- Software Asset Management (CIS-SAM)",
-    "Certified Implementation Specialist -- Data Foundations (CIS-DF)",
+    "Certified Implementation Specialist – Software Asset Management (CIS-SAM)",
+    "Certified Implementation Specialist – Data Foundations (CIS-DF)",
     "ServiceNow Partner Compliance Management Experience",
     "ITIL Process Knowledge",
     "Bachelor Degree and Extensive ServiceNow Consulting Experience"
