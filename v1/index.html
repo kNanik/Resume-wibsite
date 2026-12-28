@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koushik Kumar, ServiceNow consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Koushik Kumar, ServiceNow consultant">
+<meta property="og:description" content="Experience, projects and certifications on an interactive game-style resume.">
+<meta property="og:url" content="https://knanik.github.io/Resume-wibsite/">
+<meta property="og:image" content="https://knanik.github.io/Resume-wibsite/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--night:#1c0f3b;--panel:#2b1857;--pink:#ff4f9a;--sun:#ffb25b;--aqua:#4fe3d6;--text:#fff4ec}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--text);font:17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,.tabs a{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+.tabs{position:sticky;top:0;z-index:5;background:var(--night);display:flex;gap:8px;overflow-x:auto;padding:12px 4vw;border-bottom:3px solid var(--pink)}
+.tabs a{font-size:20px;color:var(--text);text-decoration:none;border:2px solid var(--panel);padding:4px 18px;white-space:nowrap}
+.tabs a[aria-current=true]{background:var(--aqua);border-color:var(--aqua);color:var(--night)}
+section{display:grid;grid-template-columns:3fr 2fr;gap:4vw;padding:0 4vw;min-height:calc(100vh - 64px);scroll-margin-top:64px;border-bottom:3px solid var(--panel)}
+#profile,#badges{background:linear-gradient(#2b1857,#6b2a78 70%,#b8487f)}
+.body{align-self:center;padding:48px 0;min-width:0}
+h1{font-size:clamp(52px,8vw,112px);line-height:1;text-shadow:5px 5px 0 #0007}
+h2{font-size:48px;color:var(--sun);margin-bottom:18px}
+.role{font-size:22px;font-weight:600;color:var(--sun);margin:12px 0}
+.stats{display:flex;gap:28px;margin-bottom:20px}.stats b{display:block;font:32px Anton,Impact,sans-serif}
+p+p{margin-top:12px}ul{padding-left:20px;margin-top:6px}
+.stage{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);perspective:900px}
+.stage::before{content:"";position:absolute;inset:14% 6% 0;background:linear-gradient(var(--sun),var(--pink) 60%,#7b2ff7);border-radius:999px 999px 0 0;box-shadow:14px -12px 0 var(--aqua)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(-16px 12px 12px #0009);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(1.04);transform-origin:bottom;transition:transform .2s}
+.job{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
+.job h3{font-size:18px}.job small{color:var(--aqua);font-size:15px}
+summary{cursor:pointer;color:var(--sun);font-size:15px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips button{font:600 16px Barlow,sans-serif;background:var(--panel);color:var(--text);border:2px solid var(--aqua);padding:10px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--aqua);color:var(--night)}
+#found{margin-top:20px}
+a{color:var(--aqua)}#contact .body a{font:36px Anton,Impact,sans-serif}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun)}
+.js .body{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .7s}
+.js .in .body{opacity:1;transform:none}
+@media(max-width:800px){section{display:flex;flex-direction:column;min-height:0;padding:0 5vw}
+.stage{order:-1;position:relative;top:0;height:60vh;width:100%;margin-top:16px}.body{padding:28px 0 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .body{opacity:1;transform:none;transition:none}.stage img{transform:none}}
+.map{position:relative;border:4px solid var(--aqua);background:#1f6f8b;margin-bottom:12px}
+.map svg{display:block;width:100%;height:auto}
+.blip{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;border:3px solid #000;background:var(--text);padding:6px;cursor:pointer;display:grid;place-items:center}
+.blip svg{fill:#1c0f3b}
+.blip span{position:absolute;top:100%;margin-top:2px;white-space:nowrap;font:600 12px Barlow,sans-serif;color:#fff;background:#000c;padding:0 6px}
+.blip[aria-pressed=true]{background:var(--sun);animation:ping 1.4s infinite;z-index:1}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--sun)}100%{box-shadow:0 0 0 18px transparent}}
+@media(max-width:800px){.blip{width:32px;height:32px;padding:4px}.blip span{display:none}}
+@media(prefers-reduced-motion:reduce){.blip[aria-pressed=true]{animation:none;outline:4px solid var(--pink)}}
+.dl{display:inline-block;margin-top:18px;background:var(--aqua);color:var(--night);padding:8px 20px;font:20px Anton,Impact,sans-serif;text-decoration:none}
+#contact .body a.dl{font-size:20px}
+</style></head><body>
+<nav class="tabs"></nav>
+<main id="view"></main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),D=DATA;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const list=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const SPOTS=[[82,22],[66,48],[80,74],[47,70],[30,42],[14,66],[46,22],[14,22]];
+const ICONS=['M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z','M9 3h6v4h7v13H2V7h7zm2 2v2h2V5z','M4 3h16v18H4zm3 4v2h10V7zm0 5v2h10v-2z','M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 110 12 6 6 0 010-12z','M13 2L4 14h6l-1 8 9-12h-6z','M5 2h2v2h12l-3 5 3 5H7v8H5z'];
+const company=t=>t.includes('–')?t.split('–').pop().trim():t.split(',')[0];
+const spot=i=>SPOTS[i%SPOTS.length];
+function blip(j,i){const [x,y]=spot(i),n=D.jobs.length-1-i;
+return '<button class="blip" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%" aria-pressed="false" aria-label="'+esc(j.title)+'"><svg viewBox="0 0 24 24"><path d="'+ICONS[n%ICONS.length]+'"/></svg><span>'+esc(company(j.title))+'</span></button>'}
+function city(){const route=D.jobs.map((j,i)=>{const [x,y]=spot(i);return x*10+','+y*6}).join(' ');
+return '<svg viewBox="0 0 1000 600" aria-hidden="true"><defs><pattern id="blk" width="56" height="44" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="46" height="34" fill="#4a3f6b"/></pattern></defs>'
++'<path id="land" d="M40 60L330 30 520 70 900 40 970 180 930 330 965 520 720 570 560 500 420 560 90 540 40 380 90 230z" fill="#342a52" stroke="#e9c98f" stroke-width="12"/>'
++'<path d="M80 90L320 60 520 100 880 70 930 180 890 330 920 490 720 530 560 460 420 525 120 505 80 380 120 230z" fill="url(#blk)"/>'
++'<path d="M520 90q30 90-30 170t20 260" fill="none" stroke="#1f6f8b" stroke-width="26"/><rect x="180" y="100" width="130" height="80" fill="#3f7d52"/><rect x="620" y="330" width="110" height="80" fill="#3f7d52"/>'
++'<path d="M60 300H950M250 50V540M730 50V550M70 460L920 110" stroke="#8c83ab" stroke-width="10" fill="none"/>'
++'<polyline points="'+route+'" fill="none" stroke="#ff4f9a" stroke-width="6" stroke-dasharray="14 9"/></svg>'}
+function pick(i){const j=D.jobs[i];
+document.querySelectorAll('.blip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+$('mission').innerHTML='<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points.slice(0,3))+(j.points.length>3?'<details><summary>More about this role</summary>'+list(j.points.slice(3))+'</details>':'')+'</div>'}
+const dl=()=>'<a class="dl" href="'+esc(D.resume)+'" download>Download resume</a>';
+const tabs={
+Profile:()=>'<h1>'+esc(D.name)+'</h1><p class="role">'+esc(D.role)+'</p><p style="margin:-6px 0 14px;font-weight:600">'+esc(D.certified||'')+'</p><div class="stats">'+D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('')+'</div>'+D.about.map(p=>'<p>'+esc(p)+'</p>').join('')+dl(),
+Missions:()=>'<div class="map">'+city()+D.jobs.map(blip).join('')+'</div><div id="mission" aria-live="polite"></div>',
+Projects:()=>'<p>Client work I contributed to with my team.</p>'+D.projects.map(p=>'<div class="job" style="margin-top:12px"><h3>'+esc(p.title)+'</h3><small>'+esc(p.industry)+'</small><p>'+esc(p.challenge)+' '+esc(p.work)+'</p>'+list(p.results)+'</div>').join(''),
+Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',
+Badges:()=>list(D.certs),
+Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'+dl()};
+const nav=document.querySelector('.tabs');
+Object.keys(tabs).forEach(n=>{const id=n.toLowerCase();
+const src=id==='profile'?D.photo:D.images[id];
+nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+n+'</a>');
+$('view').insertAdjacentHTML('beforeend','<section id="'+id+'"><div class="body">'+(id==='profile'?'':'<h2>'+n+'</h2>')+tabs[n]()+'</div><div class="stage"><img src="'+esc(src)+'" alt="Illustration of '+esc(D.name)+'"></div></section>')});
+const secs=[...$('view').children],links=[...nav.children];
+function mark(){let c=0;secs.forEach((x,i)=>{const t=x.getBoundingClientRect().top;
+if(t<innerHeight*.85)x.classList.add('in');if(t<innerHeight*.4)c=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=secs.length-1;
+links.forEach((l,i)=>l.setAttribute('aria-current',i===c))}
+document.documentElement.classList.add('js');
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointermove',e=>{const r=document.documentElement.style;
+r.setProperty('--ry',(e.clientX/innerWidth-.5)*14+'deg');r.setProperty('--rx',(.5-e.clientY/innerHeight)*6+'deg')});
+$('view').onclick=e=>{const m=e.target.closest('.blip');if(m){pick(+m.dataset.i);return}
+const b=e.target.closest('.chips button');if(!b)return;
+document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const key=b.textContent.replace(/\s*\(.*\)/,''),abbr=(b.textContent.match(/\((\w+)\)/)||[])[1];
+const re=new RegExp('\\b('+[key,abbr].filter(Boolean).join('|')+')\\b','i');
+const hits=D.jobs.flatMap(j=>j.points.filter(p=>re.test(p)).map(p=>j.title+': '+p));
+$('found').innerHTML=hits.length?list(hits):'<p>Listed in my platform expertise.</p>';};
+pick(0);
+</script></body></html>
