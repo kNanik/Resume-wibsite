@@ -28,10 +28,20 @@ ul{padding-left:20px;margin-top:10px}
 .chips button[aria-pressed=true]{background:var(--aqua);color:var(--night)}
 #found{margin-top:20px}
 a{color:var(--aqua)}
+html{scroll-behavior:smooth}
+.tabs{z-index:2}
+.tabs a{font:20px Anton,Impact,sans-serif;color:var(--text);text-decoration:none;border:2px solid var(--panel);padding:6px 18px;white-space:nowrap}
+.tabs a[aria-current=true]{background:var(--aqua);border-color:var(--aqua);color:var(--night)}
+section{scroll-margin-top:80px;padding:48px 0}
+.js section{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .7s}
+.js section.in{opacity:1;transform:none}
+.job{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
+.job h3{font-size:18px}.job small{color:var(--aqua);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js section{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <header><div class="who"><h1 id="name"></h1><p id="role"></p><div class="stats" id="stats"></div></div><img id="photo" alt=""></header>
-<nav class="tabs" role="tablist"></nav>
-<main id="view" role="tabpanel"></main>
+<nav class="tabs"></nav>
+<main id="view"></main>
 <script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id),D=DATA;
@@ -41,18 +51,25 @@ $('name').textContent=D.name;$('role').textContent=D.role;$('photo').src=D.photo
 $('stats').innerHTML=D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('');
 const tabs={
 Profile:()=>D.about.map(p=>'<p>'+esc(p)+'</p>').join(''),
-Missions:()=>D.jobs.map((j,i)=>'<details'+(i?'':' open')+'><summary>'+esc(j.title)+'<small>'+esc(j.dates)+'</small></summary>'+list(j.points)+'</details>').join(''),
+Missions:()=>D.jobs.map((j,i)=>'<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points)+'</div>').join(''),
 Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',
 Badges:()=>list(D.certs),
 Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'};
 const nav=document.querySelector('.tabs');
-function show(n){[...nav.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===n));$('view').innerHTML='<h2>'+n+'</h2>'+tabs[n]();}
-Object.keys(tabs).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.role='tab';b.onclick=()=>show(n);nav.append(b)});
+Object.keys(tabs).forEach(n=>{const id=n.toLowerCase();
+nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+n+'</a>');
+$('view').insertAdjacentHTML('beforeend','<section id="'+id+'"><h2>'+n+'</h2>'+tabs[n]()+'</section>')});
+const secs=[...$('view').children],links=[...nav.children];
+function mark(){let c=0;secs.forEach((x,i)=>{const t=x.getBoundingClientRect().top;
+if(t<innerHeight*.85)x.classList.add('in');if(t<innerHeight*.4)c=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=secs.length-1;
+links.forEach((l,i)=>l.setAttribute('aria-current',i===c))}
+document.documentElement.classList.add('js');
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 $('view').onclick=e=>{const b=e.target.closest('.chips button');if(!b)return;
 document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const key=b.textContent.replace(/\s*\(.*\)/,''),abbr=(b.textContent.match(/\((\w+)\)/)||[])[1];
 const re=new RegExp('\\b('+[key,abbr].filter(Boolean).join('|')+')\\b','i');
 const hits=D.jobs.flatMap(j=>j.points.filter(p=>re.test(p)).map(p=>j.title+': '+p));
 $('found').innerHTML=hits.length?list(hits):'<p>Listed in my platform expertise.</p>';};
-show('Profile');
 </script></body></html>
