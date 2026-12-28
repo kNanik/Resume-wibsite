@@ -136,5 +136,5 @@ const DATA = {
 };
 
 // One picture per section. To change one, upload a new image and put its file name here.
-DATA.photo = "profile.jpg";
-DATA.images = {"missions": "missions.jpg", "inventory": "inventory.jpg", "badges": "badges.jpg", "contact": "contact.jpg"};
+DATA.photo = "profile.webp";
+DATA.images = {"missions": "missions.webp", "inventory": "inventory.webp", "badges": "badges.webp", "contact": "contact.webp"};

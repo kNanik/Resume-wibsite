@@ -5,66 +5,38 @@
 <style>
 :root{--night:#1c0f3b;--panel:#2b1857;--pink:#ff4f9a;--sun:#ffb25b;--aqua:#4fe3d6;--text:#fff4ec}
 *{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--night);color:var(--text);font:17px/1.6 Barlow,system-ui,sans-serif}
-h1,h2,.tabs button{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em}
-header{background:linear-gradient(#3a1c71,var(--pink) 65%,var(--sun));padding:40px 6vw 0;display:flex;flex-wrap:wrap-reverse;align-items:flex-end;justify-content:space-between;gap:24px}
-.who{padding-bottom:40px;flex:1 1 300px}
-h1{font-size:clamp(56px,11vw,136px);line-height:.95;text-shadow:5px 5px 0 var(--night)}
-.who p{font-size:21px;font-weight:600;margin:16px 0;color:var(--night);background:var(--text);display:inline-block;padding:4px 12px}
-.stats{display:flex;gap:28px}.stats b{display:block;font:32px Anton,Impact,sans-serif}.stats div{color:var(--night);font-weight:600}
-#photo{width:min(420px,100%);border:6px solid var(--night);border-bottom:0;box-shadow:14px -10px 0 var(--aqua);filter:saturate(1.35) contrast(1.12);display:block;margin:0 auto}
-.tabs{position:sticky;top:0;background:var(--night);display:flex;overflow-x:auto;gap:8px;padding:14px 6vw;border-bottom:3px solid var(--pink)}
-.tabs button{font-size:20px;background:none;color:var(--text);border:2px solid var(--panel);padding:6px 18px;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{background:var(--aqua);border-color:var(--aqua);color:var(--night)}
-button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sun)}
-main{max-width:860px;margin:0 auto;padding:36px 20px 80px;min-height:60vh}
-h2{font-size:40px;margin-bottom:18px;color:var(--sun)}
-p+p{margin-top:14px}
-details{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
-summary{cursor:pointer;font-weight:600}summary small{display:block;color:var(--aqua);font-size:15px}
-ul{padding-left:20px;margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+h1,h2,.tabs a{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+.tabs{position:sticky;top:0;z-index:5;background:var(--night);display:flex;gap:8px;overflow-x:auto;padding:12px 4vw;border-bottom:3px solid var(--pink)}
+.tabs a{font-size:20px;color:var(--text);text-decoration:none;border:2px solid var(--panel);padding:4px 18px;white-space:nowrap}
+.tabs a[aria-current=true]{background:var(--aqua);border-color:var(--aqua);color:var(--night)}
+section{display:grid;grid-template-columns:3fr 2fr;gap:4vw;padding:0 4vw;min-height:calc(100vh - 64px);scroll-margin-top:64px;border-bottom:3px solid var(--panel)}
+#profile,#badges{background:linear-gradient(#2b1857,#6b2a78 70%,#b8487f)}
+.body{align-self:center;padding:48px 0;min-width:0}
+h1{font-size:clamp(52px,8vw,112px);line-height:1;text-shadow:5px 5px 0 #0007}
+h2{font-size:48px;color:var(--sun);margin-bottom:18px}
+.role{font-size:22px;font-weight:600;color:var(--sun);margin:12px 0}
+.stats{display:flex;gap:28px;margin-bottom:20px}.stats b{display:block;font:32px Anton,Impact,sans-serif}
+p+p{margin-top:12px}ul{padding-left:20px;margin-top:6px}
+.stage{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);perspective:900px}
+.stage::before{content:"";position:absolute;inset:14% 6% 0;background:linear-gradient(var(--sun),var(--pink) 60%,#7b2ff7);border-radius:999px 999px 0 0;box-shadow:14px -12px 0 var(--aqua)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(-16px 12px 12px #0009);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(1.04);transform-origin:bottom;transition:transform .2s}
+.job{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
+.job h3{font-size:18px}.job small{color:var(--aqua);font-size:15px}
+summary{cursor:pointer;color:var(--sun);font-size:15px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .chips button{font:600 16px Barlow,sans-serif;background:var(--panel);color:var(--text);border:2px solid var(--aqua);padding:10px 14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--aqua);color:var(--night)}
 #found{margin-top:20px}
-a{color:var(--aqua)}
-html{scroll-behavior:smooth}
-.tabs{z-index:2}
-.tabs a{font:20px Anton,Impact,sans-serif;color:var(--text);text-decoration:none;border:2px solid var(--panel);padding:6px 18px;white-space:nowrap}
-.tabs a[aria-current=true]{background:var(--aqua);border-color:var(--aqua);color:var(--night)}
-section{scroll-margin-top:80px;padding:48px 0}
-.js section{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .7s}
-.js section.in{opacity:1;transform:none}
-.job{background:var(--panel);border-left:6px solid var(--pink);margin-bottom:12px;padding:14px 18px}
-.job h3{font-size:18px}.job small{color:var(--aqua);font-size:15px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js section{opacity:1;transform:none;transition:none}}
-.art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:4px solid var(--night);box-shadow:10px 10px 0 var(--pink);margin-bottom:28px}
-#photo{width:min(640px,100%);height:auto;aspect-ratio:4/3;filter:none;margin-top:0}
-main{max-width:none;padding:0}
-header{position:relative;min-height:92vh;padding:0 6vw;align-items:center;justify-content:flex-start;background:var(--night)}
-.who{position:relative;z-index:1;flex:0 1 46%;padding:40px 0}
-#photo,.bg{position:absolute;top:0;right:0;width:68%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;object-position:50% 20%;border:0;box-shadow:none;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
-.stats div{color:var(--text)}
-section{position:relative;min-height:100vh;padding:56px 4vw;display:flex;flex-direction:column;justify-content:center}
-.body{position:relative;width:52%}
-#profile{min-height:0}#profile .body{width:100%;columns:2 360px;column-gap:48px;font-size:19px}
-#inventory .body,#badges .body,#contact .body{background:#1c0f3bd9;padding:28px;border-left:6px solid var(--pink)}
-#contact a{font:32px Anton,Impact,sans-serif}
-#missions{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:start;justify-content:normal}
-#missions h2{grid-column:1/-1;margin:0}
-#missions .body{width:auto}
-#missions .art{position:sticky;top:90px;height:calc(100vh - 120px);aspect-ratio:auto;margin:0}
-.job ul{margin-top:6px}.job summary{color:var(--sun);font-size:15px;margin-top:6px}
-@media(max-width:800px){
-header{display:block;padding:0}.who{padding:24px 6vw}
-#photo,.bg{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
-#photo{position:static}
-section{min-height:0;padding:40px 5vw}.body{width:100%}
-.bg{width:calc(100% + 10vw);margin:-40px -5vw 16px}
-#missions{display:block}#missions .art{position:static;height:auto;aspect-ratio:4/3;margin:16px 0}}
-.job details{background:none;border:0;padding:0;margin:0}
+a{color:var(--aqua)}#contact .body a{font:36px Anton,Impact,sans-serif}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun)}
+.js .body{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .7s}
+.js .in .body{opacity:1;transform:none}
+@media(max-width:800px){section{display:flex;flex-direction:column;min-height:0;padding:0 5vw}
+.stage{order:-1;position:relative;top:0;height:60vh;width:100%;margin-top:16px}.body{padding:28px 0 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .body{opacity:1;transform:none;transition:none}.stage img{transform:none}}
 </style></head><body>
-<header><img id="photo" alt=""><div class="who"><h1 id="name"></h1><p id="role"></p><div class="stats" id="stats"></div></div></header>
 <nav class="tabs"></nav>
 <main id="view"></main>
 <script src="data.js"></script>
@@ -72,21 +44,17 @@ section{min-height:0;padding:40px 5vw}.body{width:100%}
 const $=id=>document.getElementById(id),D=DATA;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const list=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
-$('name').textContent=D.name;$('role').textContent=D.role;$('photo').src=D.photo;$('photo').alt='Portrait of '+D.name;
-$('stats').innerHTML=D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('');
 const tabs={
-Profile:()=>D.about.map(p=>'<p>'+esc(p)+'</p>').join(''),
+Profile:()=>'<h1>'+esc(D.name)+'</h1><p class="role">'+esc(D.role)+'</p><div class="stats">'+D.stats.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+esc(k)+'</div>').join('')+'</div>'+D.about.map(p=>'<p>'+esc(p)+'</p>').join(''),
 Missions:()=>D.jobs.map((j,i)=>'<div class="job"><h3>'+esc(j.title)+'</h3><small>'+esc(j.dates)+'</small>'+list(j.points.slice(0,2))+(j.points.length>2?'<details><summary>More about this role</summary>'+list(j.points.slice(2))+'</details>':'')+'</div>').join(''),
 Inventory:()=>'<p>Pick a skill to see where it appears in my experience.</p><div class="chips" style="margin-top:14px">'+D.skills.map(s=>'<button aria-pressed="false">'+esc(s)+'</button>').join('')+'</div><div id="found" aria-live="polite"></div>',
 Badges:()=>list(D.certs),
 Contact:()=>'<p><a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener">Message me on LinkedIn</a></p>'};
 const nav=document.querySelector('.tabs');
 Object.keys(tabs).forEach(n=>{const id=n.toLowerCase();
+const src=id==='profile'?D.photo:D.images[id];
 nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+n+'</a>');
-const src=id!=='profile'&&D.images[id];
-const pic=src?'<img class="'+(id==='missions'?'art':'bg')+'" src="'+esc(src)+'" alt="Illustration of '+esc(D.name)+'">':'';
-const body='<div class="body">'+tabs[n]()+'</div>',h='<h2>'+n+'</h2>';
-$('view').insertAdjacentHTML('beforeend','<section id="'+id+'">'+(id==='missions'?h+body+pic:id==='profile'?h+body:pic+'<div class="body">'+h+tabs[n]()+'</div>')+'</section>')});
+$('view').insertAdjacentHTML('beforeend','<section id="'+id+'"><div class="body">'+(id==='profile'?'':'<h2>'+n+'</h2>')+tabs[n]()+'</div><div class="stage"><img src="'+esc(src)+'" alt="Illustration of '+esc(D.name)+'"></div></section>')});
 const secs=[...$('view').children],links=[...nav.children];
 function mark(){let c=0;secs.forEach((x,i)=>{const t=x.getBoundingClientRect().top;
 if(t<innerHeight*.85)x.classList.add('in');if(t<innerHeight*.4)c=i});
@@ -94,6 +62,8 @@ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=secs.length-1;
 links.forEach((l,i)=>l.setAttribute('aria-current',i===c))}
 document.documentElement.classList.add('js');
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointermove',e=>{const r=document.documentElement.style;
+r.setProperty('--ry',(e.clientX/innerWidth-.5)*14+'deg');r.setProperty('--rx',(.5-e.clientY/innerHeight)*6+'deg')});
 $('view').onclick=e=>{const b=e.target.closest('.chips button');if(!b)return;
 document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const key=b.textContent.replace(/\s*\(.*\)/,''),abbr=(b.textContent.match(/\((\w+)\)/)||[])[1];
